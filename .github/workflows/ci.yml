@@ -1,0 +1,32 @@
+name: ci
+
+# Pull requests hold code that no person has read yet. So this workflow has no secrets, a token that can only read, and GitHub's own
+# throwaway runners. Keep it that way: no pull_request_target, no self-hosted runner, no cloud sign-in. It has no path filter either,
+# because `test` is a required check, and one that never starts would block the pull request for good.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false # a cache could carry something from one pull request into the next
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
