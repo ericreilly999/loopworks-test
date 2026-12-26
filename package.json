@@ -1,0 +1,19 @@
+{
+  "name": "loopworks-test",
+  "version": "1.0.0",
+  "description": "A small task list with an HTTP API. A test repository, not a product.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}
